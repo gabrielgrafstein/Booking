@@ -13,9 +13,6 @@ export default function Home() {
             DJ GRAF
           </h1>
           <div className="mt-8 h-px w-40 mx-auto bg-gradient-to-r from-transparent via-red-500/70 to-transparent" />
-          <p className="mt-6 text-base text-neutral-400">
-            LA-based DJ. Drop your reel/clips here.
-          </p>
         </header>
 
         <section className="min-h-[70vh] flex flex-col items-center justify-center text-center">
@@ -42,6 +39,17 @@ export default function Home() {
             View booking calendar
           </Link>
         </section>
+
+        <div className="text-center mb-8">
+          <a
+            href="https://venmo.com/u/Graf_"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-neutral-400 hover:text-red-400 underline underline-offset-4 transition"
+          >
+            Don&apos;t have an event but want to support?
+          </a>
+        </div>
 
         <section className="mb-16">
           <h2 className="text-xl font-semibold mb-4 text-white">
