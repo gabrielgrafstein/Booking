@@ -1,43 +1,55 @@
 import Link from "next/link";
 import Testimonials from "@/components/Testimonials";
 import AnimatedTagline from "@/components/AnimatedTagline";
+import BackgroundFX from "@/components/BackgroundFX";
 
 export default function Home() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-16">
-      <section className="text-center mb-16">
-        <h1 className="text-7xl md:text-8xl font-bold tracking-tight mb-3">
-          Graf
-        </h1>
-        <p className="text-lg text-neutral-600 mb-2">
-          LA-based DJ. Drop your reel/clips here.
-        </p>
-        <AnimatedTagline />
-        <Link
-          href="/booking"
-          className="inline-block bg-ink text-paper px-8 py-4 rounded-full text-lg font-medium hover:opacity-90 transition"
-        >
-          Check dates & get a quote
-        </Link>
-      </section>
+    <>
+      <BackgroundFX />
+      <main className="relative max-w-5xl mx-auto px-6">
+        <header className="pt-16 pb-8 text-center">
+          <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white drop-shadow-[0_0_25px_rgba(220,38,38,0.4)]">
+            DJ GRAF
+          </h1>
+          <div className="mt-8 h-px w-40 mx-auto bg-gradient-to-r from-transparent via-red-500/70 to-transparent" />
+          <p className="mt-6 text-base text-neutral-400">
+            LA-based DJ. Drop your reel/clips here.
+          </p>
+        </header>
 
-      <section className="text-center mb-16 bg-neutral-50 border border-neutral-200 rounded-2xl py-10 px-6">
-        <h2 className="text-2xl font-semibold mb-2">Ready to book Graf?</h2>
-        <p className="text-neutral-600 mb-6">
-          Check open dates and lock in your event on the booking calendar.
-        </p>
-        <Link
-          href="/booking"
-          className="inline-block bg-ink text-paper px-8 py-4 rounded-full text-lg font-medium hover:opacity-90 transition"
-        >
-          View booking calendar
-        </Link>
-      </section>
+        <section className="min-h-[70vh] flex flex-col items-center justify-center text-center">
+          <AnimatedTagline />
+          <Link
+            href="/booking"
+            className="mt-12 inline-block bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-[0_0_30px_rgba(220,38,38,0.5)] hover:shadow-[0_0_45px_rgba(249,115,22,0.6)] hover:scale-105 transition"
+          >
+            Check dates & get a quote
+          </Link>
+        </section>
 
-      <section className="mb-16">
-        <h2 className="text-xl font-semibold mb-4">What people are saying</h2>
-        <Testimonials />
-      </section>
-    </main>
+        <section className="text-center mb-16 bg-white/5 border border-white/10 backdrop-blur rounded-2xl py-10 px-6 shadow-[0_0_40px_rgba(190,18,60,0.2)]">
+          <h2 className="text-2xl font-semibold mb-2 text-white">
+            Ready to book Graf?
+          </h2>
+          <p className="text-neutral-400 mb-6">
+            Check open dates and lock in your event on the booking calendar.
+          </p>
+          <Link
+            href="/booking"
+            className="inline-block bg-gradient-to-r from-red-600 via-red-500 to-orange-500 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-[0_0_30px_rgba(220,38,38,0.5)] hover:shadow-[0_0_45px_rgba(249,115,22,0.6)] hover:scale-105 transition"
+          >
+            View booking calendar
+          </Link>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-xl font-semibold mb-4 text-white">
+            What people are saying
+          </h2>
+          <Testimonials />
+        </section>
+      </main>
+    </>
   );
 }

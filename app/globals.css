@@ -1,3 +1,58 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* react-day-picker dark/red theme — see components/BookingForm.tsx */
+/* .rdp-root redeclares these vars on itself, so we need equal-or-higher
+   specificity here (.dj-calendar .rdp-root) to actually override them. */
+.dj-calendar .rdp-root {
+  --rdp-accent-color: #dc2626;
+  --rdp-accent-background-color: rgba(220, 38, 38, 0.18);
+  --rdp-today-color: #f87171;
+  --rdp-disabled-opacity: 0.35;
+  --rdp-outside-opacity: 0.4;
+  --rdp-font-family: inherit;
+}
+
+.dj-calendar .rdp-day_button,
+.dj-calendar .rdp-weekday,
+.dj-calendar .rdp-caption_label,
+.dj-calendar .rdp-button_previous,
+.dj-calendar .rdp-button_next {
+  color: #e5e5e5;
+}
+
+.dj-calendar .rdp-day_button:hover:not([disabled]) {
+  background-color: rgba(220, 38, 38, 0.18);
+}
+
+.dj-calendar .rdp-selected .rdp-day_button,
+.dj-calendar .rdp-day_button.rdp-selected {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.dj-calendar .rdp-today .rdp-day_button,
+.dj-calendar .rdp-day_button.rdp-today {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.dj-calendar .rdp-outside .rdp-day_button,
+.dj-calendar .rdp-day_button.rdp-outside {
+  color: #525252;
+}
+
+.dj-calendar .rdp-disabled .rdp-day_button,
+.dj-calendar .rdp-day_button.rdp-disabled {
+  color: #525252;
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.dj-calendar .rdp-disabled .rdp-day_button:hover,
+.dj-calendar .rdp-day_button.rdp-disabled:hover {
+  background-color: transparent;
+}

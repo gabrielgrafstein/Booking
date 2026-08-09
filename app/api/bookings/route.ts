@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+import { sendBookingNotification } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -44,9 +45,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  // TODO once this works end-to-end: wire up an email notification here
-  // (e.g. Resend or Supabase Edge Function) so you get pinged the moment
-  // a request comes in, instead of having to check the dashboard.
+  try {
+    await sendBookingNotification({
+      name,
+      email,
+      phone,
+      eventDate,
+      eventType,
+      city,
+      state,
+      guestCount,
+      notes,
+      quotedAmount,
+    });
+  } catch (emailError) {
+    console.error("Failed to send booking notification email:", emailError);
+  }
 
   return NextResponse.json({ booking: data });
 }
