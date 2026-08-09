@@ -45,7 +45,7 @@ export default function Home() {
             href="https://venmo.com/u/Graf_"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-neutral-400 hover:text-red-400 underline underline-offset-4 transition"
+            className="inline-block border border-red-500/50 text-red-400 px-6 py-2.5 rounded-full text-sm font-medium hover:bg-red-500/10 hover:border-red-400 hover:text-red-300 transition"
           >
             Don&apos;t have an event but want to support?
           </a>
