@@ -14,6 +14,33 @@
   --rdp-font-family: inherit;
 }
 
+/* .rdp-months is display:flex (for laying out multiple months side by
+   side), with the single month's <table> (.rdp-month_grid) as its flex
+   item. Some WebKit/Safari versions mis-layout a <table> nested inside a
+   flex container at narrow widths, collapsing the table/table-row/
+   table-cell layout so weeks stack instead of forming a 7-column grid.
+   We only ever render one month, so the flex behavior buys us nothing —
+   force block layout here and pin the table's own display values so the
+   grid holds regardless of ancestor layout mode or viewport width. */
+.dj-calendar .rdp-months {
+  display: block;
+  max-width: none;
+}
+
+.dj-calendar .rdp-month_grid {
+  display: table;
+}
+
+.dj-calendar .rdp-weekdays,
+.dj-calendar .rdp-week {
+  display: table-row;
+}
+
+.dj-calendar .rdp-weekday,
+.dj-calendar .rdp-day {
+  display: table-cell;
+}
+
 .dj-calendar .rdp-day_button,
 .dj-calendar .rdp-weekday,
 .dj-calendar .rdp-caption_label,
